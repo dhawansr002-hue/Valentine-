@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Amrit ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#200000,#000);
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  overflow:hidden;
+}
+
+.card{
+  position:relative;
+  background:rgba(0,0,0,0.75);
+  padding:50px 60px;
+  border-radius:25px;
+  box-shadow:0 0 50px rgba(255,0,80,0.7);
+  text-align:center;
+  animation:fadeIn 1.2s ease;
+  z-index:2;
+}
+
+h1{
+  color:#ff4d6d;
+  font-size:36px;
+}
+
+p{
+  color:#f2c6cf;
+  font-size:18px;
+  line-height:1.6;
+}
+
+h2{
+  margin:25px 0;
+  font-size:28px;
+}
+
+.buttons{
+  display:flex;
+  gap:25px;
+  justify-content:center;
+  margin-top:30px;
+}
+
+button{
+  padding:14px 32px;
+  font-size:17px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+}
+
+.yes{
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+  box-shadow:0 0 25px rgba(255,77,109,0.8);
+}
+
+.no{
+  background:#444;
+  color:#ddd;
+}
+
+.escape{
+  position:fixed;
+  z-index:3;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.9);}
+  to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN -->
+<div class="card" id="main">
+  <h1>Amrit ❤️</h1>
+  <p>Some questions change everything.</p>
+  <h2>Will you be my Valentine?</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="finalYes()">Yes 💖</button>
+    <button class="no" onclick="showConfirm()">No 💔</button>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="card" id="confirm" style="display:none;">
+  <h1>Are you sure? 🥀</h1>
+  <p>This decision will echo dramatically.</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="finalYes()">Yes… I’m sure 💔</button>
+    <button class="no escape" id="confirmNo">No… wait 😳</button>
+  </div>
+</div>
+
+<script>
+/* 🎹 DRAMATIC PIANO */
+const ctx = new (window.AudioContext||window.webkitAudioContext)();
+function piano(){
+  const notes=[261,293,329,392];
+  let t=ctx.currentTime;
+  notes.forEach(n=>{
+    const o=ctx.createOscillator();
+    const g=ctx.createGain();
+    o.frequency.value=n;
+    o.type="sine";
+    g.gain.setValueAtTime(0.001,t);
+    g.gain.exponentialRampToValueAtTime(0.15,t+0.1);
+    g.gain.exponentialRampToValueAtTime(0.001,t+1);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t+1);
+    t+=0.4;
+  });
+}
+setInterval(piano,2600);
+document.body.addEventListener("click",()=>ctx.resume(),{once:true});
+
+/* FLOW */
+function showConfirm(){
+  document.getElementById("main").style.display="none";
+  document.getElementById("confirm").style.display="block";
+}
+
+/* RUNNING NO (CONFIRM ONLY) */
+const runNo=document.getElementById("confirmNo");
+runNo.addEventListener("mouseenter",()=>{
+  runNo.style.left=Math.random()*(window.innerWidth-140)+"px";
+  runNo.style.top=Math.random()*(window.innerHeight-80)+"px";
+});
+runNo.addEventListener("click",finalYes);
+
+/* FINAL YES */
+function finalYes(){
+  document.body.innerHTML=`
+    <div class="card">
+      <h1>IT WAS ALWAYS YES 💘</h1>
+      <p style="font-size:22px;">Fate wins.</p>
+      <p>❤️ Shivam</p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
